@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add new items</title>
+</head>
+
+<body>
+    <h2>My List</h2>
+    
+    <ul id="myList">
+        <li>Item 1 <button class="deleteBtn" type="button">Delete</button></li>
+        <li>Item 2 <button class="deleteBtn" type="button">Delete</button></li>
+    </ul>
+    <form id="addForm">
+        <input id="newItem" placeholder="Enter new item" autocomplete="off" />
+        <button type="submit" id="addBtn">Add Item</button>
+    </form>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("addForm");
+            const input = document.getElementById("newItem");
+            const myList = document.getElementById("myList");
+
+            // Add new item (handles Enter and button)
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();                  // stop page reload
+                const text = input.value.trim();
+                if (!text) return alert("Please enter an item");
+                const li = document.createElement("li");
+
+                const span = document.createElement("span");
+                span.textContent = text;
+
+                const del = document.createElement("button");
+                del.type = "button";                 // important: not "submit"
+                del.className = "deleteBtn";
+                del.textContent = "Delete";
+
+                li.appendChild(span);
+                li.appendChild(document.createTextNode(""));
+                li.appendChild(del);
+                myList.appendChild(li);
+
+                input.value = "";
+                input.focus();
+            });
+
+            // Event delegation for delete buttons (works for dynamic items)
+            myList.addEventListener("click", (e) => {
+                if (e.target.classList.contains("deleteBtn")) {
+                    if (confirm("Delete this item?")) {
+                        e.target.parentElement.remove();
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

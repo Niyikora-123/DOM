@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handling event</title>
+</head>
+
+<body>
+    <h2>Event Handling Demo</h2>
+
+    <button id="clickBtn">Click Me</button>
+    <p id="message"></p>
+
+    <input type="text" id="keyInput" placeholder="Type something...">
+
+    <div id="drawArea" style="width:300px; height:200px; border:1px solid black; margin-top:20px;">
+    </div>
+
+    <script>
+        // Click event
+        document.getElementById("clickBtn").addEventListener("click", () => {
+            document.getElementById("message").textContent = "Button clicked!";
+        });
+
+        // Key press event
+        document.getElementById("keyInput").addEventListener("keydown", (event) => {
+            document.getElementById("message").textContent = "You pressed: " + event.key;
+        });
+
+        // Mouse move event (Bonus: draw dots)
+        const drawArea = document.getElementById("drawArea");
+        drawArea.addEventListener("mousemove", (event) => {
+            const dot = document.createElement("div");
+            dot.style.width = "5px";
+            dot.style.height = "5px";
+            dot.style.background = "red";
+            dot.style.position = "absolute";
+            dot.style.left = event.offsetX + "px";
+            dot.style.top = event.offsetY + "px";
+            drawArea.appendChild(dot);
+        });
+    </script>
+</body>
+
+</html>

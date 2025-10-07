@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>DOM Traversal </title>
+</head>
+
+<body>
+  <div id="container" style="border:1px solid black; padding:10px;">
+    <h2>Title</h2>
+    <p>Paragraph 1 <span>Click me!</span></p>
+    <p>Paragraph 2</p>
+  </div>
+
+  <script>
+    const span = document.querySelector("span");
+
+    span.addEventListener("click", () => {
+      // Highlight parent
+      const parent = span.parentElement;
+      parent.style.backgroundColor = "yellow";
+
+      // Highlight next sibling
+      const next = parent.nextElementSibling;
+      if (next) next.style.backgroundColor = "lightgreen";
+
+      // Bonus: highlight all ancestors
+      let ancestor = parent.parentElement;
+      while (ancestor) {
+        ancestor.style.border = "2px solid red";
+        ancestor = ancestor.parentElement;
+      }
+    });
+  </script>
+</body>
+
+</html>

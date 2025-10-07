@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Simple Animation </title>
+  <style>
+    #box {
+      width: 100px;
+      height: 100px;
+      background: blue;
+      transition: all 0.5s ease;
+      /* smooth animation */
+      position: relative;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Click the button to move the box</h2>
+  <div id="box"></div>
+  <button id="moveBtn">Move Box</button>
+
+  <script>
+    const box = document.getElementById("box");
+    const btn = document.getElementById("moveBtn");
+    let moved = false;
+
+    btn.addEventListener("click", () => {
+      // toggle movement
+      if (!moved) {
+        box.style.transform = "translateX(200px)";
+        box.style.background = "red";
+      } else {
+        box.style.transform = "translateX(0)";
+        box.style.background = "black";
+      }
+      moved = !moved;
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add and Remove </title>
+    <style>
+        .highlight {
+            background-color: yellow;
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <ul id="level">
+
+        <li class="item">Level A</li>
+        <li class="item">Level B</li>
+        <li class="item">Level C</li>
+    </ul>
+    <script>
+        const listItems = document.querySelectorAll("#level li");
+
+        listItems.forEach(item => {
+            item.addEventListener("click", () => {
+                // Remove highlight from all
+                listItems.forEach(li => li.classList.remove("highlight"));
+                // Add highlight to the clicked one
+                item.classList.toggle("highlight");
+            });
+        });
+
+    </script>
+</body>
+
+</html>

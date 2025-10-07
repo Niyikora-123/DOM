@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Modify CSS Styles</title>
+  <style>
+    #styleBox {
+      width: 200px;
+      height: 100px;
+      background-color: lightblue;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /*transition: all 0.5s ease; Bonus: smooth animation */
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>Click the box to change its style</h2>
+  <div id="styleBox">Some content</div>
+
+  <script>
+    const box = document.getElementById("styleBox");
+
+    box.addEventListener("click", () => {
+        // Change background and font size dynamically
+        box.style.backgroundColor = "lightgreen";
+        box.style.fontSize = "24px";
+    });
+</script>
+</body>
+</html>
